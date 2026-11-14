@@ -1,0 +1,19 @@
+[package]
+name = "stilla-plugin-kanban"
+description = "Kanban boards: .kanban files (and Board.kanban/ folders) with cards, columns and an API for other plugins"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-plugin-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+include_dir.workspace = true
+ntex.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tracing.workspace = true

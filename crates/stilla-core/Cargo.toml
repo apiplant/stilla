@@ -1,0 +1,11 @@
+[package]
+name = "stilla-core"
+description = "Shared types for Stilla: paths, file metadata, errors"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true

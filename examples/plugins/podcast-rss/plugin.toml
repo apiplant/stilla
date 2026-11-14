@@ -1,0 +1,9 @@
+id = "podcast-rss"
+name = "Podcasts (RSS)"
+version = "0.1.0"
+description = "Podcast feeds as folders: each episode is a file you can play, streamed from the feed."
+library = "libstilla_podcast_rss.so"
+abi = 1
+
+[permissions]
+http = ["the feed URLs in each mount", "the episode files those feeds link to"]

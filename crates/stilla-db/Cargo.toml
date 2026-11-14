@@ -1,0 +1,19 @@
+[package]
+name = "stilla-db"
+description = "Stilla's own Postgres tables: the file index, versions, events"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-core.workspace = true
+apiplant-db.workspace = true
+sea-orm.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }

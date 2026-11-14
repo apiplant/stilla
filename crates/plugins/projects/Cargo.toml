@@ -1,0 +1,21 @@
+[package]
+name = "stilla-plugin-projects"
+description = "Projects: requirements, use cases and traceability in .sproj files, with issues on kanban boards"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-plugin-api.workspace = true
+stilla-plugin-kanban.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+include_dir.workspace = true
+ntex.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+stilla-docmodel.workspace = true

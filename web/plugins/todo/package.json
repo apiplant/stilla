@@ -1,0 +1,19 @@
+{
+  "name": "@stilla/plugin-todo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@solidjs/web": "2.0.3",
+    "@stilla/sdk": "workspace:*",
+    "@stilla/ui": "workspace:*",
+    "solid-js": "2.0.3",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vite-plugin-solid": "3.0.0-next.27"
+  }
+}

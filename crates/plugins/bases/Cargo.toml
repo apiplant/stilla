@@ -1,0 +1,16 @@
+[package]
+name = "stilla-plugin-bases"
+description = "Structured workspace databases with table, board, calendar and form views"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-plugin-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+include_dir.workspace = true
+ntex.workspace = true
+uuid.workspace = true
+chrono.workspace = true

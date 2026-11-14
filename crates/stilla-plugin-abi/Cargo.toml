@@ -1,0 +1,12 @@
+[package]
+name = "stilla-plugin-abi"
+description = "The stable C ABI between Stilla and installed (native .so) plugins"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+abi_stable = "0.11"
+serde = { workspace = true }
+serde_json = { workspace = true }

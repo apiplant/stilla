@@ -1,0 +1,26 @@
+[package]
+name = "stilla-gallery"
+description = "Native authenticated Stilla gallery viewer for Linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+arboard = { version = "3.7", features = ["wayland-data-control"] }
+clap.workspace = true
+chrono.workspace = true
+futures-util.workspace = true
+eframe = { version = "0.37", default-features = false, features = ["clipboard", "default_fonts", "glow", "wayland", "x11"] }
+image.workspace = true
+keyring = { version = "3.6.3", features = ["sync-secret-service"] }
+libloading = "0.8"
+raw-window-handle = "0.6"
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tempfile.workspace = true
+kurbo = "0.13"
+tokio = { workspace = true, features = ["rt-multi-thread", "sync"] }

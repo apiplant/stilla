@@ -1,0 +1,12 @@
+[package]
+name = "stilla-plugin-sheets"
+description = "Spreadsheets for .ssheet, CSV and XLSX files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+[dependencies]
+stilla-plugin-api.workspace = true
+include_dir.workspace = true

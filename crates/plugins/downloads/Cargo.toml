@@ -1,0 +1,19 @@
+[package]
+name = "stilla-plugin-downloads"
+description = "Downloaders: a link, the Internet Archive, yt-dlp; and the download manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-plugin-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ntex.workspace = true
+tokio = { workspace = true, features = ["net"] }
+reqwest.workspace = true
+futures-util.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+megadl.workspace = true

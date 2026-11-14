@@ -1,0 +1,12 @@
+.git-card-links { display: grid; gap: 7px; min-width: 0; margin-top: 12px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); border-radius: 9px; background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
+.git-card-links-heading { display: flex; align-items: center; gap: 7px; color: var(--fg-faint); font-size: 9px; font-weight: 750; letter-spacing: .08em; }
+.git-card-links-heading > i { width: 7px; height: 7px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-top-color: var(--accent); border-radius: 50%; animation: git-card-spin .8s linear infinite; }
+.git-card-links p { margin: 0; color: var(--fg-faint); font-size: 11px; }
+.git-card-links-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.git-card-links-list > a { display: grid; grid-template-columns: auto minmax(70px, max-content) minmax(40px, max-content) auto; align-items: center; gap: 7px; min-width: 0; max-width: 100%; padding: 5px 7px; border: 1px solid var(--border); border-radius: 7px; color: var(--fg); background: var(--bg); text-decoration: none; transition: border-color .14s ease, background .14s ease; }
+.git-card-links-list > a:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: var(--bg-hover); text-decoration: none; }
+.git-card-links-key { color: var(--accent); font: 700 10px var(--mono); }
+.git-card-links-title { max-width: 220px; overflow: hidden; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.git-card-links-list small { overflow: hidden; color: var(--fg-faint); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.git-card-links-list > a > span:last-child { color: var(--fg-faint); font-size: 10px; }
+@keyframes git-card-spin { to { transform: rotate(360deg); } }

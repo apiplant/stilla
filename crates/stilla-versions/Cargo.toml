@@ -1,0 +1,22 @@
+[package]
+name = "stilla-versions"
+description = "Stilla's file history: a content-addressed, chunked, compressed version store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-core.workspace = true
+stilla-db.workspace = true
+stilla-vfs.workspace = true
+tokio.workspace = true
+fastcdc.workspace = true
+blake3.workspace = true
+zstd.workspace = true
+uuid.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread"] }

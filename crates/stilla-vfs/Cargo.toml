@@ -1,0 +1,18 @@
+[package]
+name = "stilla-vfs"
+description = "Stilla's virtual file system: the local provider, path containment, file types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-core.workspace = true
+tokio.workspace = true
+mime_guess.workspace = true
+infer.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread"] }

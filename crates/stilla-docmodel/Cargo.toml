@@ -1,0 +1,16 @@
+[package]
+name = "stilla-docmodel"
+description = "Stilla's document model: Markdown and .sdoc to ProseMirror JSON and Yjs, and back"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+uuid.workspace = true
+yrs.workspace = true
+pulldown-cmark.workspace = true
+
+[dev-dependencies]
+yrs.workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "stilla-plugin-todo"
+description = "Todo lists: Markdown task lists (.todo.md) with due dates, tags and priorities"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-plugin-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+include_dir.workspace = true
+ntex.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+tracing.workspace = true

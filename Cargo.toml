@@ -1,0 +1,73 @@
+[workspace]
+resolver = "3"
+members = ["crates/stilla", "crates/stilla-*", "crates/plugins/*", "examples/plugins/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+rust-version = "1.98"
+
+[workspace.dependencies]
+stilla-core = { path = "crates/stilla-core" }
+stilla-vfs = { path = "crates/stilla-vfs" }
+stilla-platform = { path = "crates/stilla-platform" }
+stilla-http = { path = "crates/stilla-http" }
+stilla-db = { path = "crates/stilla-db" }
+stilla-versions = { path = "crates/stilla-versions" }
+stilla-jobs = { path = "crates/stilla-jobs" }
+stilla-search = { path = "crates/stilla-search" }
+stilla-docmodel = { path = "crates/stilla-docmodel" }
+stilla-collab = { path = "crates/stilla-collab" }
+stilla-plugin-docs = { path = "crates/plugins/docs" }
+stilla-plugin-api = { path = "crates/stilla-plugin-api" }
+stilla-plugin-hello = { path = "crates/plugins/hello" }
+stilla-plugin-kanban = { path = "crates/plugins/kanban" }
+stilla-plugin-sheets = { path = "crates/plugins/sheets" }
+stilla-plugin-bases = { path = "crates/plugins/bases" }
+stilla-plugin-todo = { path = "crates/plugins/todo" }
+stilla-plugin-projects = { path = "crates/plugins/projects" }
+stilla-plugin-media = { path = "crates/plugins/media" }
+stilla-plugin-metadata = { path = "crates/plugins/metadata" }
+stilla-plugin-downloads = { path = "crates/plugins/downloads" }
+
+# apiplant as a library (docs 15, 18), from crates.io.
+apiplant-core = "0.11.1"
+apiplant-db = "0.11.1"
+apiplant-server = { version = "0.11.1", default-features = false, features = [
+  "email", "oauth", "queues", "admin",
+] }
+
+ntex = { version = "4.8", features = ["tokio"] }
+tokio = { version = "1", default-features = false, features = ["rt", "fs", "io-util", "macros", "sync", "time", "process"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+mime_guess = "2"
+percent-encoding = "2"
+tracing = "0.1"
+clap = { version = "4", features = ["derive", "env"] }
+include_dir = "0.7"
+tempfile = "3"
+toml = "0.9"
+sea-orm = { version = "1.1", default-features = false, features = ["with-json", "with-uuid", "with-chrono"] }
+fastcdc = "5"
+tantivy = "0.27"
+yrs = { version = "0.28", features = ["sync"] }
+pulldown-cmark = { version = "0.13", default-features = false }
+notify = "8"
+infer = { version = "0.22", default-features = false }
+blake3 = "1.8"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "tiff"] }
+zstd = "0.13"
+megadl = { git = "https://github.com/apiplant/megadl-rs", rev = "dc562c6" }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+serde_yaml_ng = "0.10"
+tar = "0.4"
+flate2 = "1"
+zip = { version = "8", default-features = false, features = ["deflate"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+

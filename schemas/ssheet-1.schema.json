@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stilla.app/schemas/ssheet-1.schema.json",
+  "title": "Stilla Spreadsheet",
+  "description": "Versioned Stilla spreadsheet envelope. Workbook bytes are produced and consumed by the IronCalc XLSX engine.",
+  "type": "object",
+  "properties": {
+    "stilla": { "const": "ssheet/1" },
+    "workbook": {
+      "description": "Base64 encoded IronCalc workbook bytes, or null for a new empty spreadsheet.",
+      "oneOf": [
+        { "type": "string", "contentEncoding": "base64" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "required": ["stilla", "workbook"],
+  "additionalProperties": false
+}

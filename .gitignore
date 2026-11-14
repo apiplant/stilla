@@ -1,0 +1,8 @@
+/target
+/data
+node_modules
+/web/shell/dist
+/.env.local
+/data.log
+e2e-failure*.png
+/.dev

@@ -1,0 +1,34 @@
+# Stilla's embedded apiplant app (doc 15). Written to
+# <data_dir>/.stilla/platform/ at every boot; edit this file in the source,
+# not the copy. Values come from the environment (STILLA_*) or `stilla serve`.
+
+[app]
+name = "Stilla"
+
+[server]
+host = "${STILLA_HOST:-127.0.0.1}"
+port = 8640
+base_path = "/api/platform"
+
+[database]
+url = "${STILLA_DATABASE_URL:-postgres://postgres@127.0.0.1:5432/stilla}"
+auto_migrate = true
+
+[auth]
+jwt_secret = "${STILLA_JWT_SECRET:-}"
+# The session JWT also travels in an HttpOnly cookie, so <img>, <video>,
+# downloads and WebSockets authenticate (doc 12).
+cookie = true
+cookie_secure = false
+
+[organization]
+# Instance administrators: admins of an organisation of class `instance`.
+# Scoped to a class on purpose: an organisation's admin holds every role in
+# it, and everybody is the admin of their personal organisation, so a bare
+# `role:x` here would make every account a global admin. Only a global admin
+# (or seed data) can set a class.
+global_admin_role = "role:admin@org_class=instance"
+
+[admin]
+enabled = true
+path = "/admin"

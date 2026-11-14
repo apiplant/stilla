@@ -1,0 +1,10 @@
+id = "youtube-source"
+name = "YouTube mount (legacy)"
+version = "0.1.0"
+description = "Compatibility provider for existing YouTube mounts. For video discovery, open Media → Streaming."
+library = "libstilla_youtube_source.so"
+abi = 1
+
+[permissions]
+programs = ["yt-dlp"]
+http = ["https://www.youtube.com/*", "https://*.googlevideo.com/*"]

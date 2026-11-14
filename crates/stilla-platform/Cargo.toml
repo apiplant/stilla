@@ -1,0 +1,31 @@
+[package]
+name = "stilla-platform"
+description = "Stilla's use of apiplant: the embedded app, workspaces per organisation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-core.workspace = true
+stilla-vfs.workspace = true
+apiplant-core.workspace = true
+apiplant-server.workspace = true
+include_dir.workspace = true
+uuid.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+stilla-db.workspace = true
+stilla-versions.workspace = true
+apiplant-db.workspace = true
+stilla-jobs.workspace = true
+stilla-search.workspace = true
+notify.workspace = true
+image.workspace = true
+blake3.workspace = true
+serde = { workspace = true, features = ["derive"] }
+
+[dev-dependencies]
+tempfile.workspace = true

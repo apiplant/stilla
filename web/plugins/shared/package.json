@@ -1,0 +1,15 @@
+{
+  "name": "@stilla/plugin-shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Helpers bundled into the todo, kanban and projects UIs",
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": {
+    "@solidjs/web": "2.0.3",
+    "@stilla/sdk": "workspace:*",
+    "solid-js": "2.0.3",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

@@ -1,0 +1,25 @@
+# Per-workspace settings (doc 15). One row per organisation.
+
+[resource]
+name = "workspace_settings"
+
+[admin]
+label = "Workspace settings"
+plural = "Workspace settings"
+
+[permissions]
+list   = "member"
+read   = "member"
+create = "role:admin"
+update = "role:admin"
+delete = "role:admin"
+
+# Bytes of live files allowed; 0 = unlimited. History does not count (doc 16).
+[fields.quota_bytes]
+type = "big_int"
+default = 0
+
+# Create /Users/<username> for each member.
+[fields.personal_folders]
+type = "boolean"
+default = true

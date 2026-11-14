@@ -1,0 +1,11 @@
+{
+  "name": "@stilla/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "peerDependencies": { "solid-js": "2.0.3" },
+  "devDependencies": { "solid-js": "2.0.3", "typescript": "7.0.2" }
+}

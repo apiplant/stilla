@@ -1,0 +1,12 @@
+# Development database. `docker compose up -d`, then
+# `cargo run -p stilla -- serve` (STILLA_DATABASE_URL defaults to this one).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_DB: stilla
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes:
+  pgdata:

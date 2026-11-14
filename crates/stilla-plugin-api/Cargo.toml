@@ -1,0 +1,37 @@
+[package]
+name = "stilla-plugin-api"
+description = "The plugin API every Stilla plugin, built-in or installed, is written against"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-core.workspace = true
+stilla-platform.workspace = true
+apiplant-server.workspace = true
+ntex.workspace = true
+include_dir.workspace = true
+mime_guess.workspace = true
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+anyhow.workspace = true
+yrs.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+futures-util.workspace = true
+blake3.workspace = true
+argon2 = "0.5"
+zip.workspace = true
+stilla-versions.workspace = true
+stilla-db.workspace = true
+stilla-vfs.workspace = true
+stilla-plugin-abi = { path = "../stilla-plugin-abi" }
+toml.workspace = true
+abi_stable = "0.11"
+tar.workspace = true
+flate2.workspace = true

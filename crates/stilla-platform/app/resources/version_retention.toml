@@ -1,0 +1,45 @@
+# How long file history is kept, per path prefix (doc 16). The most specific
+# prefix wins; with no rule, the defaults apply: everything for 24 hours, then
+# hourly for 7 days, daily for 90, weekly for a year, at most 500 per file.
+# Pinned versions are never pruned.
+
+[resource]
+name = "version_retention"
+table = "stilla_version_retention"
+
+[admin]
+label = "Retention rule"
+plural = "Retention rules"
+group = "Storage"
+
+[permissions]
+list   = "member"
+read   = "member"
+create = "role:admin"
+update = "role:admin"
+delete = "role:admin"
+
+[fields.path_prefix]
+type = "string"
+required = true
+default = "/"
+
+[fields.keep_all_hours]
+type = "integer"
+default = 24
+
+[fields.hourly_days]
+type = "integer"
+default = 7
+
+[fields.daily_days]
+type = "integer"
+default = 90
+
+[fields.weekly_days]
+type = "integer"
+default = 365
+
+[fields.max_versions]
+type = "integer"
+default = 500

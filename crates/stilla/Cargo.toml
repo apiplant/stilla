@@ -1,0 +1,38 @@
+[package]
+name = "stilla"
+description = "Stilla: a self-hosted file server and workspace suite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "stilla"
+path = "src/main.rs"
+
+[dependencies]
+stilla-platform.workspace = true
+stilla-http.workspace = true
+apiplant-server.workspace = true
+apiplant-core.workspace = true
+reqwest.workspace = true
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+ntex.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+tracing.workspace = true
+stilla-plugin-api.workspace = true
+stilla-plugin-hello.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+toml.workspace = true
+stilla-plugin-docs.workspace = true
+stilla-plugin-kanban.workspace = true
+stilla-plugin-sheets.workspace = true
+stilla-plugin-bases.workspace = true
+stilla-plugin-todo.workspace = true
+stilla-plugin-projects.workspace = true
+stilla-plugin-media.workspace = true
+stilla-plugin-metadata.workspace = true
+stilla-plugin-downloads.workspace = true

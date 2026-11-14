@@ -1,0 +1,13 @@
+[package]
+name = "stilla-plugin-hello"
+description = "The smallest Stilla plugin: a route, a file handler, a template and a UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-plugin-api.workspace = true
+ntex.workspace = true
+serde_json.workspace = true
+include_dir.workspace = true

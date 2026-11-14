@@ -1,0 +1,21 @@
+[package]
+name = "stilla-collab"
+description = "Stilla's real-time co-editing: Yjs rooms over WebSocket, saved to plain files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+stilla-core.workspace = true
+stilla-vfs.workspace = true
+stilla-platform.workspace = true
+stilla-plugin-api.workspace = true
+apiplant-server.workspace = true
+ntex.workspace = true
+tokio.workspace = true
+yrs.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+serde_json.workspace = true
+stilla-docmodel.workspace = true

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stilla.app/schemas/sbase-1.schema.json",
+  "title": "Stilla Base",
+  "description": "Versioned file-native database used by the Stilla Bases plugin.",
+  "type": "object",
+  "properties": {
+    "stilla": { "const": "base/1" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 50000 },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/field" }
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": { "$ref": "#/$defs/record" }
+    },
+    "views": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/view" }
+    }
+  },
+  "required": ["stilla", "id", "title", "fields", "records"],
+  "additionalProperties": true,
+  "$defs": {
+    "field": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "enum": ["text", "long_text", "number", "date", "checkbox", "select", "person", "url"] },
+        "required": { "type": "boolean" },
+        "options": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "name", "type", "required", "options"],
+      "additionalProperties": true
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "created": { "type": "string" },
+        "updated": { "type": "string" },
+        "values": { "type": "object" }
+      },
+      "required": ["id", "values"],
+      "additionalProperties": true
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["table", "kanban", "calendar", "form"] },
+        "group_by": { "type": ["string", "null"] },
+        "date_field": { "type": ["string", "null"] }
+      },
+      "required": ["id", "name", "type"],
+      "additionalProperties": true
+    }
+  }
+}
