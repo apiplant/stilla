@@ -6,6 +6,10 @@ folders on your server. Rust (ntex) + Solid 2. Accounts, organisations,
 permissions and the admin dashboard come from [apiplant](../apiplant-rs),
 used as a library. The design is in [`docs/`](docs/00-overview.md).
 
+## Status
+
+WIP. Most features implemented, rough UI in a few spots, bad UX in others.
+
 ## Run it
 
 ```sh
