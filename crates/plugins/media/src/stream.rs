@@ -346,6 +346,24 @@ async fn segment_inner(
     audio_stream: usize,
     prime: bool,
 ) -> std::io::Result<Vec<u8>> {
+    let (bytes, more) = segment_cached(data_dir, host, n, audio_only, audio_stream).await?;
+    if prime && more {
+        let data_dir = data_dir.to_owned();
+        let host = host.to_owned();
+        tokio::spawn(async move {
+            let _ = segment_cached(&data_dir, &host, n + 1, audio_only, audio_stream).await;
+        });
+    }
+    Ok(bytes)
+}
+
+async fn segment_cached(
+    data_dir: &Path,
+    host: &Path,
+    n: usize,
+    audio_only: bool,
+    audio_stream: usize,
+) -> std::io::Result<(Vec<u8>, bool)> {
     let probe = probe_of(host).await;
     let ac = probe.as_ref().and_then(|p| p.acodec.as_deref());
     let width = probe.as_ref().and_then(|p| p.width).unwrap_or(0);
@@ -379,7 +397,7 @@ async fn segment_inner(
     {
         let guard = making.lock().await;
         if let Ok(b) = tokio::fs::read(&file).await {
-            return Ok(b);
+            return Ok((b, false));
         }
         let bytes = match &plan {
             // Copy: the file can play as it is, so just cut it on keyframes.
@@ -417,25 +435,14 @@ async fn segment_inner(
             }
         }
         prune(data_dir.to_owned());
-        // Have the next segment ready for whoever plays straight through
-        // without prefetching (a primed task primes nothing).
-        if prime {
-            let more = match &plan {
-                Some(p) => n + 1 < p.len(),
-                None => probe
-                    .as_ref()
-                    .and_then(|p| p.duration)
-                    .is_some_and(|d| (n + 1) as f64 * SEGMENT < d),
-            };
-            if more {
-                let dd = data_dir.to_owned();
-                let hs = host.to_owned();
-                tokio::spawn(async move {
-                    let _ = segment_inner(&dd, &hs, n + 1, audio_only, audio_stream, false).await;
-                });
-            }
-        }
-        Ok(bytes)
+        let more = match &plan {
+            Some(p) => n + 1 < p.len(),
+            None => probe
+                .as_ref()
+                .and_then(|p| p.duration)
+                .is_some_and(|d| (n + 1) as f64 * SEGMENT < d),
+        };
+        Ok((bytes, more))
     }
 }
 

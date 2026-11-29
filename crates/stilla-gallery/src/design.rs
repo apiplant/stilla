@@ -291,16 +291,19 @@ pub fn icon_button(
 ) -> Response {
     let response = button(ui, vec2(44.0, 44.0), description);
     let painter = ui.painter();
-    let active = response.hovered() || response.has_focus();
+    let enabled = ui.is_enabled();
+    let active = enabled && (response.hovered() || response.has_focus());
     painter.circle_filled(
         response.rect.center(),
         22.0,
         if active {
             palette.accent
         } else if accent {
-            palette.accent.gamma_multiply(0.11)
+            palette
+                .accent
+                .gamma_multiply(if enabled { 0.11 } else { 0.05 })
         } else {
-            white(20)
+            white(if enabled { 20 } else { 8 })
         },
     );
     if accent && !active {
@@ -317,6 +320,8 @@ pub fn icon_button(
         23.0,
         if active {
             palette.bg
+        } else if !enabled {
+            palette.muted
         } else if accent {
             palette.accent
         } else {

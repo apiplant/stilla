@@ -125,7 +125,7 @@ enum Reply {
     RememberedCredentials(Result<Option<(String, Option<String>)>, String>),
     SessionExpired,
     Galleries(Vec<Entry>, bool),
-    StreamingProviders(Vec<streaming::Provider>, Option<String>),
+    StreamingProviders(Vec<streaming::Provider>, Option<String>, bool),
     StreamingPage(streaming::Page, bool),
     StreamingDetail(streaming::Detail),
     Library(Entry, Box<Catalog>),
@@ -452,8 +452,8 @@ impl GalleryApp {
                     }
                 }
             }
-            Ok(Reply::StreamingProviders(providers, preferred)) => {
-                self.select_streaming_providers(ctx, providers, preferred);
+            Ok(Reply::StreamingProviders(providers, preferred, browse)) => {
+                self.select_streaming_providers(ctx, providers, preferred, browse);
             }
             Ok(Reply::StreamingPage(page, append)) => self.show_streaming_page(page, append),
             Ok(Reply::StreamingDetail(detail)) => self.show_streaming_detail(detail),

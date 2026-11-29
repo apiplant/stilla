@@ -162,7 +162,7 @@ export function BookReader(props: BookReaderProps) {
       go(page() + delta);
     }}>
       <header class="md-ebook-head">
-        <Show when={props.onBack}><button type="button" class="md-btn md-ebook-back" aria-label="Back to eBook gallery" onClick={() => props.onBack?.()}><Icon name="back" size={18} /></button></Show>
+        <Show when={props.onBack}><button type="button" class="mc-icon-btn md-ebook-back" aria-label="Back to eBook gallery" title="Back to eBook gallery" onClick={() => props.onBack?.()}><Icon name="back" size={20} /></button></Show>
         <div class="md-ebook-bookmark"><span class="md-ebook-book-icon"><Icon name="book" size={18} /></span><h2 title={props.title}>{props.title}</h2></div>
         <Show when={book()?.chapters.length}>
           <select aria-label="Contents" value="" onChange={(event) => {
@@ -208,18 +208,21 @@ export function BookReader(props: BookReaderProps) {
       </div>
       <Show when={pages()}>
         <footer class="md-ebook-controls">
-          <button type="button" class="md-btn md-ebook-arrow" disabled={page() <= 1 || loading()} aria-label="Previous page" onClick={() => go(page() - step())}><Icon name="back" size={18} /></button>
-          <label class="md-ebook-counter">Pages <input aria-label="First page number" type="number" min="1" max={pages()} value={page()} onChange={(event) => {
-            go(event.currentTarget.valueAsNumber);
-            event.currentTarget.value = String(page());
-          }} />{visibleEnd() > page() && <span>– {visibleEnd()}</span>} <i>of {pages()}</i></label>
-          <div class="md-ebook-progress" aria-label={`${Math.round(page() / pages() * 100)} percent complete`}><span style={{ width: `${page() / pages() * 100}%` }} /></div>
-          <button type="button" class="md-btn md-ebook-arrow" disabled={visibleEnd() >= pages() || loading()} aria-label="Next page" onClick={() => go(page() + step())}><Icon name="back" size={18} /></button>
-          <span class="md-ebook-zoom">
-            <button type="button" class="md-btn" disabled={zoom() <= 1} aria-label="Zoom out" onClick={() => adjustZoom(-0.25)}>−</button>
-            <button type="button" class="md-btn md-ebook-zoom-value" disabled={zoom() === 1} aria-label="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom() * 100)}%</button>
-            <button type="button" class="md-btn" disabled={zoom() >= 2.5} aria-label="Zoom in" onClick={() => adjustZoom(0.25)}>+</button>
-          </span>
+          <div class="md-ebook-page-controls" role="group" aria-label="Page navigation">
+            <button type="button" class="mc-icon-btn md-ebook-arrow" disabled={page() <= 1 || loading()} aria-label="Previous page" title="Previous page" onClick={() => go(page() - step())}><Icon name="back" size={20} /></button>
+            <label class="md-ebook-counter">Page <input aria-label="First page number" type="number" min="1" max={pages()} value={page()} onChange={(event) => {
+              go(event.currentTarget.valueAsNumber);
+              event.currentTarget.value = String(page());
+            }} />{visibleEnd() > page() && <span>– {visibleEnd()}</span>} <i>of {pages()}</i></label>
+            <button type="button" class="mc-icon-btn md-ebook-arrow" disabled={visibleEnd() >= pages() || loading()} aria-label="Next page" title="Next page" onClick={() => go(page() + step())}><Icon name="arrowRight" size={20} /></button>
+          </div>
+          <div class="md-ebook-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"
+            aria-valuenow={Math.round(page() / pages() * 100)}><span style={{ width: `${page() / pages() * 100}%` }} /></div>
+          <div class="md-ebook-zoom" role="group" aria-label="Zoom controls">
+            <button type="button" class="md-btn" disabled={zoom() <= 1} aria-label="Zoom out" title="Zoom out" onClick={() => adjustZoom(-0.25)}>−</button>
+            <button type="button" class="md-btn md-ebook-zoom-value" disabled={zoom() === 1} aria-label="Reset zoom" title="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom() * 100)}%</button>
+            <button type="button" class="md-btn" disabled={zoom() >= 2.5} aria-label="Zoom in" title="Zoom in" onClick={() => adjustZoom(0.25)}>+</button>
+          </div>
         </footer>
       </Show>
     </section>

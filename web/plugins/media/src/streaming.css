@@ -41,6 +41,11 @@
 .ms-search input { flex: 1; min-width: 0; }
 .ms-categories { margin-bottom: 24px; }
 .ms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 16px; }
+.ms-shelf { margin: 18px 0 30px; }
+.ms-shelf-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+.ms-shelf-heading h2 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.ms-shelf-heading p { margin: 0; color: var(--ms-muted); font-size: 13px; }
+.ms-results { margin-top: 18px; }
 .ms-card { background: var(--ms-surface); color: inherit; border: 1px solid var(--ms-line); border-radius: 12px; overflow: hidden; text-align: start; padding: 0; }
 .ms-card:hover { border-color: var(--ms-accent); }
 .ms-art { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; background: color-mix(in srgb, var(--ms-surface), var(--ms-accent) 10%); color: var(--ms-muted); }

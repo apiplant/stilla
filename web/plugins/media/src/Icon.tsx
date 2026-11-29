@@ -26,6 +26,7 @@ const P: Record<string, string> = {
   tvmode: "M4 9V4.5h4.5M15.5 4.5H20V9M20 15v4.5h-4.5M8.5 19.5H4V15",
   files: "M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z",
   back: "M19 12H5M11 6l-6 6 6 6",
+  arrowRight: "M5 12h14M13 6l6 6-6 6",
   close: "M6 6l12 12M18 6 6 18",
   play: "M7 4.5v15l12-7.5z",
   pause: "M8 5v14M16 5v14",

@@ -30,6 +30,8 @@ interface Season { number: number; title: string; episodes: Episode[] }
 interface Detail { title: Title; playback: Playback | null; seasons: Season[]; source: string | null }
 interface Page { items: Title[]; next: string | null }
 
+const PREVIEW_LIMIT = 8;
+
 function https(value: string | null | undefined) {
   if (!value) return undefined;
   try {
@@ -56,6 +58,8 @@ export function StreamingApp({ sdk }: { sdk: Sdk }) {
   const [settings, setSettings] = createSignal(false);
   const [galleryPicker, setGalleryPicker] = createSignal(false);
   const preferredProvider = new URLSearchParams(window.location.search).get("provider") ?? undefined;
+  const isSearching = () => search().trim().length > 0;
+  let searchInput: HTMLInputElement | undefined;
   const returnPath = () => new URLSearchParams(window.location.search).get("path") ?? "/";
   const filesHref = () => {
     const path = returnPath().split("/").filter(Boolean).map(encodeURIComponent).join("/");
@@ -150,6 +154,19 @@ export function StreamingApp({ sdk }: { sdk: Sdk }) {
     setPlaying({ title, playback });
   };
 
+  const TitleCard = (props: { item: Title }) => <button type="button" class="ms-card" onClick={() => open(props.item)}>
+    <div class="ms-art">
+      <Icon name={props.item.kind === "series" ? "tv" : "film"} size={32} />
+      <Show when={https(props.item.artwork)}>{(src) =>
+        <img src={src()} alt="" loading="lazy" referrerpolicy="no-referrer" onError={(event) => { event.currentTarget.hidden = true; }} />
+      }</Show>
+    </div>
+    <span class="ms-card-label">
+      <strong>{props.item.title}</strong>
+      <small>{props.item.kind === "series" ? "Series" : props.item.byline}</small>
+    </span>
+  </button>;
+
   function Player(props: { title: string; playback: Playback }) {
     const playback = props.playback;
     const url = playback.kind === "external" ? undefined : https(playback.url);
@@ -178,6 +195,11 @@ export function StreamingApp({ sdk }: { sdk: Sdk }) {
       </button>
       <span class="md-grow" />
       <nav class="mc-actions" aria-label="Streaming actions">
+        <Show when={provider()?.available && !detail()}>
+          <button type="button" class="mc-action md-nav" title={`Search ${provider()?.name ?? "catalog"}`} onClick={() => searchInput?.focus()}>
+            <span><Icon name="search" size={24} /></span>Search
+          </button>
+        </Show>
         <button type="button" class="mc-action md-nav" title="Back to files" onClick={() => sdk.navigate(filesHref())}>
           <span><Icon name="files" size={24} /></span>Files
         </button>
@@ -229,7 +251,7 @@ export function StreamingApp({ sdk }: { sdk: Sdk }) {
             browse(selected);
           }}>
             <input type="search" aria-label={"Search " + selected.name} placeholder={"Search " + selected.name} maxlength={120}
-              value={query()} onInput={(event) => setQuery(event.currentTarget.value)} />
+              ref={(element) => { searchInput = element; }} value={query()} onInput={(event) => setQuery(event.currentTarget.value)} />
             <button type="submit" class="ms-action">Search</button>
           </form>
           <div class="ms-categories" role="group" aria-label="Categories">
@@ -238,24 +260,34 @@ export function StreamingApp({ sdk }: { sdk: Sdk }) {
               <button type="button" aria-pressed={category() === item.id ? "true" : "false"} onClick={() => { setCategory(item.id); browse(selected); }}>{item.title}</button>
             }</For>
           </div>
-          <Show when={!loading() && !error() && items().length === 0}><p class="ms-status">No titles found.</p></Show>
-          <div class="ms-grid">
-            <For each={items()}>{(item) =>
-              <button type="button" class="ms-card" onClick={() => open(item)}>
-                <div class="ms-art">
-                  <Icon name={item.kind === "series" ? "tv" : "film"} size={32} />
-                  <Show when={https(item.artwork)}>{(src) =>
-                    <img src={src()} alt="" loading="lazy" referrerpolicy="no-referrer" onError={(event) => { event.currentTarget.hidden = true; }} />
-                  }</Show>
-                </div>
-                <span class="ms-card-label">
-                  <strong>{item.title}</strong>
-                  <small>{item.kind === "series" ? "Series" : item.byline}</small>
-                </span>
-              </button>
-            }</For>
-          </div>
-          <Show when={cursor()}>{(next) =>
+          <Show when={!loading() && !error() && items().length === 0 && !isSearching()}>
+            <p class="ms-status">No titles found.</p>
+          </Show>
+          <Show when={isSearching()} fallback={<>
+            <section class="ms-shelf" aria-label="Popular titles">
+              <div class="ms-shelf-heading">
+                <h2>{category() ? selected.categories.find((item) => item.id === category())?.title ?? "Popular titles" : "Popular titles"}</h2>
+                <p>Search to explore the full {selected.name} catalog.</p>
+              </div>
+              <div class="ms-grid ms-preview-grid">
+                <For each={items().slice(0, PREVIEW_LIMIT)}>{(item) => <TitleCard item={item} />}</For>
+              </div>
+            </section>
+          </>}>
+            <section class="ms-results" aria-label="Search results">
+              <div class="ms-shelf-heading">
+                <h2>Results for “{search()}”</h2>
+                <p>{items().length} title{items().length === 1 ? "" : "s"} loaded</p>
+              </div>
+              <Show when={!loading() && !error() && items().length === 0}>
+                <p class="ms-status">No matches on {selected.name}.</p>
+              </Show>
+              <div class="ms-grid">
+                <For each={items()}>{(item) => <TitleCard item={item} />}</For>
+              </div>
+            </section>
+          </Show>
+          <Show when={isSearching() && cursor()}>{(next) =>
             <button type="button" class="ms-action ms-more" disabled={loading()} onClick={() => browse(selected, next())}>Load more</button>
           }</Show>
         </>}>{(item) => <section class="ms-detail">
